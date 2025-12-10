@@ -3,9 +3,8 @@ sap.ui.define([
     "sap/ui/model/Filter",
     "sap/ui/model/FilterOperator",
     "sap/ui/model/Sorter",
-    "sap/f/library"
 
-], (Controller, Filter, FilterOperator, Sorter, fioriLibrary) => {
+], (Controller, Filter, FilterOperator, Sorter) => {
     "use strict";
     return Controller.extend("project1.controller.PH", {
         onInit() {

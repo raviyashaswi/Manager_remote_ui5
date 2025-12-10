@@ -16,9 +16,10 @@ server:
             - /test-resources
           url: https://ui5.sap.com
         backend:
-          - path: /admin
-            url: https://f4e65a4ctrial-dev-remote-srv.cfapps.us10-001.hana.ondemand.com
+          - url: https://f4e65a4ctrial-dev-remote-srv.cfapps.us10-001.hana.ondemand.com/
+            authenticationType: OAuth2ClientCredentials
             destination: RemoteDest
+            path: /admin
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:

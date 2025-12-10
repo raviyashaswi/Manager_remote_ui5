@@ -6,7 +6,7 @@
       "source": "^/admin/(.*)$",
       "target": "/admin/$1",
       "destination": "RemoteDest",
-      "authenticationType": "none",
+      "authenticationType": "xsuaa",
       "csrfProtection": false
     },
     {

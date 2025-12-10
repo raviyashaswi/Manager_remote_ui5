@@ -7,17 +7,13 @@
     <content>
       <ObjectHeader id="_IDGenObjectHeader1" icon="sap-icon://employee" responsive="true" title="{RemoteModel>/name}" intro="{RemoteModel>/role/rName}" number="{RemoteModel>ID}">
         <statuses>
-          <ObjectStatus id="_IDGenObjectStatus4" 
-                            text="{
+          <ObjectStatus id="_IDGenObjectStatus4" text="{
                                 path: 'RemoteModel>/remote/0/status',
                                 formatter: '.formatter.statusText'
-                            }" 
-                            icon="{
+                            }" icon="{
                                 path: 'RemoteModel>/remote/0/status',
                                 formatter: '.formatter.statusIcon'
-                            }"
-                            class="sapMObjectStatusLarge" 
-                            state="{
+                            }" class="sapMObjectStatusLarge" state="{
                                 path: 'RemoteModel>/remote/0/status',
                                 formatter: '.formatter.statusColor'
                             }"/>
@@ -29,11 +25,9 @@
           <ObjectAttribute id="_IDGenObjectAttribute1" title="Remote Working Hours" text="{RemoteModel>/allocation/rHours}/{RemoteModel>/role/tHours}" />
         </attributes>
       </ObjectHeader>
+<l:SimpleForm id="RemoteForm" editable="false" layout="ResponsiveGridLayout">
 
-      <l:SimpleForm id="RemoteForm" editable="false" layout="ResponsiveGridLayout">
-
-        <Label id="_IDGenLabel1" text="Remote ID"/>
-        <Text id="_IDGenText1" text="{RemoteModel>/remote/0/ID}" />
+       
         <Label id="_IDGenLabel2" text="From Date"/>
         <Text id="_IDGenText3" text="{RemoteModel>/remote/0/fromDate}" />
         <Label id="_IDGenLabel3" text="To Date"/>
@@ -50,13 +44,13 @@
                                 formatter: '.formatter.statusText'
                             }"  />
       </l:SimpleForm>
-    </content>
-    <footer>
-      <OverflowToolbar id="_IDGenOverflowToolbar2" visible="{= ${RemoteModel>/remote/0/status} === 0 ? true : false }">
-        <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
-        <Button id="_IDGenButton4" type="Accept" text="Approve" press=".Approve" />
-        <Button id="_IDGenButton5" type="Reject" text="Reject" press=".Reject"/>
-      </OverflowToolbar>
-    </footer>
-  </Page>
-</mvc:View>
+      </content>
+      <footer>
+        <OverflowToolbar id="_IDGenOverflowToolbar2" visible="{= ${RemoteModel>/remote/0/status} === 0 ? true : false }">
+          <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+          <Button id="_IDGenButton4" type="Accept" text="Approve" press=".Approve" />
+          <Button id="_IDGenButton5" type="Reject" text="Reject" press=".Reject"/>
+        </OverflowToolbar>
+      </footer>
+    </Page>
+  </mvc:View>

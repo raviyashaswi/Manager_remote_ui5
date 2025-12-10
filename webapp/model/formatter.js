@@ -4,18 +4,23 @@ sap.ui.define([
 	"use strict";
 
 	return {
+		percentCal(n,d){
+			var t= n||0
+			console.log(t,n,d);
+			return (t/d)*100;
+		},
 		statusText(sStatus) {
 			switch (sStatus) {
 				case  0:
 					return ("Pending");
 				case 1:
-					return ("Accepted");
+					return ("Approved");
 				case  -1:
 					return ("Rejected");
 				case "0":
 					return ("Pending");
 				case "1":
-					return ("Accepted");
+					return ("Approved");
 				case "-1":
 					return ("Rejected");
 			}

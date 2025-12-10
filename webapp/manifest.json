@@ -25,6 +25,20 @@
           "odataVersion": "4.0"
         }
       }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "unique_name-A_R": {
+          "semanticObject": "unique_name",
+          "action": "A_R",
+          "title": "{{unique_name-A_R.flpTitle}}",
+          "subTitle": "{{unique_name-A_R.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
     }
   },
   "sap.ui": {
@@ -69,13 +83,28 @@
         "settings": {
           "operationMode": "Server",
           "autoExpandSelect": true,
-          "earlyRequests": true
+          "earlyRequests": true,
+          "groupId":"$auto",
+          "updateGroupId":"deferredGroup"
+        }
+      },
+      "EditJSON": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri":"model/edit.json"
+
+      },
+      "EmployeeJSON": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {
+          "defaultBindingMode": "TwoWay"
         }
       },
       "RemoteModel": {
         "type": "sap.ui.model.json.JSONModel",
-        "settings": {"defaultBindingMode": "TwoWay"}
-      }  
+        "settings": {
+          "defaultBindingMode": "TwoWay"
+        }
+      }
     },
     "resources": {
       "css": [
@@ -101,33 +130,26 @@
           "pattern": "",
           "target": [
             "TargetEmployee"
-                    ]
-        },
-        {
-          "name": "RRView",
-          "pattern": "RR/{eID}",
-          "target": [
-            "TargetRR"
-                    ]
+          ]
         },
         {
           "name": "RemoteView",
           "pattern": "Remote/{eID}",
           "target": [
             "TargetRemote"
-                    ]
+          ]
         },
         {
-          "name":"PHView",
-          "pattern":"Holiday/{_}",
-          "target":[
+          "name": "PHView",
+          "pattern": "Holiday/{_}",
+          "target": [
             "TargetPH"
-                    ]
+          ]
         },
         {
           "name": "RequestView",
-          "pattern":"Request/{ID}/{employee_ID}",
-          "target":[
+          "pattern": "Request/{ID}/{employee_ID}",
+          "target": [
             "TargetRequest"
           ]
         }
@@ -137,31 +159,24 @@
           "id": "Employee",
           "name": "Employee",
           "viewType": "XML",
-          "transition":"slide"
-        },
-        "TargetRR": {
-          "id": "RR",
-          "name": "RR",
-          "viewType": "XML",
-          "transition":"slide"
+          "transition": "slide"
         },
         "TargetRemote": {
           "id": "Remote",
           "name": "Remote",
           "viewType": "XML"
         },
-        "TargetPH":{
-          "id":"PH",
-          "name":"PH",
+        "TargetPH": {
+          "id": "PH",
+          "name": "PH",
           "viewType": "XML",
-          "transition":"slide"
-
+          "transition": "slide"
         },
-        "TargetRequest":{
+        "TargetRequest": {
           "id": "Request",
           "name": "Request",
           "viewType": "XML",
-          "transition":"slide"
+          "transition": "slide"
         }
       }
     },
@@ -171,5 +186,9 @@
       "id": "App",
       "async": true
     }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "project1"
   }
 }
