@@ -1,0 +1,56 @@
+<mvc:View controllerName="project1.controller.Request"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:l="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+  <Page id="_IDGenPage3" floatingFooter="true">
+    <content>
+      <ObjectHeader id="_IDGenObjectHeader1" icon="sap-icon://employee" responsive="true" title="{RemoteModel>/name}" intro="{RemoteModel>/role/rName}" number="{RemoteModel>ID}">
+        <statuses>
+          <ObjectStatus id="_IDGenObjectStatus4" text="{
+                                path: 'RemoteModel>/remote/0/status',
+                                formatter: '.formatter.statusText'
+                            }" icon="{
+                                path: 'RemoteModel>/remote/0/status',
+                                formatter: '.formatter.statusIcon'
+                            }" class="sapMObjectStatusLarge" state="{
+                                path: 'RemoteModel>/remote/0/status',
+                                formatter: '.formatter.statusColor'
+                            }"/>
+        </statuses>
+        <attributes>
+          <ObjectAttribute id="_IDGenObjectAttribute" title="Remote Working Days" text="{RemoteModel>/allocation/rDays}/{RemoteModel>/role/tDays}"/>
+        </attributes>
+        <attributes>
+          <ObjectAttribute id="_IDGenObjectAttribute1" title="Remote Working Hours" text="{RemoteModel>/allocation/rHours}/{RemoteModel>/role/tHours}" />
+        </attributes>
+      </ObjectHeader>
+<l:SimpleForm id="RemoteForm" editable="false" layout="ResponsiveGridLayout">
+
+       
+        <Label id="_IDGenLabel2" text="From Date"/>
+        <Text id="_IDGenText3" text="{RemoteModel>/remote/0/fromDate}" />
+        <Label id="_IDGenLabel3" text="To Date"/>
+        <Text id="_IDGenText24" text="{RemoteModel>/remote/0/toDate}" />
+        <Label id="_IDGenLabel4" text="Days"/>
+        <Text id="_IDGenText26" text="{RemoteModel>/remote/0/days}" />
+        <Label id="_IDGenLabel5" text="Hours"/>
+        <Text id="_IDGenText27" text="{RemoteModel>/remote/0/hours}" />
+        <Label id="_IDGenLabel6" text="Remarks"/>
+        <Text id="_IDGenText28" text="{RemoteModel>/remote/0/remarks}" />
+        <Label id="_IDGenLabel7" text="Status"/>
+        <Text id="_IDGenText29" text="{
+                                path: 'RemoteModel>/remote/0/status',
+                                formatter: '.formatter.statusText'
+                            }"  />
+      </l:SimpleForm>
+      </content>
+      <footer>
+        <OverflowToolbar id="_IDGenOverflowToolbar2" visible="{= ${RemoteModel>/remote/0/status} === 0 ? true : false }">
+          <ToolbarSpacer id="_IDGenToolbarSpacer1"/>
+          <Button id="_IDGenButton4" type="Accept" text="Approve" press=".Approve" />
+          <Button id="_IDGenButton5" type="Reject" text="Reject" press=".Reject"/>
+        </OverflowToolbar>
+      </footer>
+    </Page>
+  </mvc:View>

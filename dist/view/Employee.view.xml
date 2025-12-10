@@ -1,0 +1,187 @@
+<mvc:View controllerName="project1.controller.Employee"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.uxap">
+    <u:ObjectPageLayout id="_IDGenPage">
+
+        <u:sections>
+            <u:ObjectPageSection id="_IDGenObjectPageSection2" titleUppercase="false" title="Employees">
+                <u:subSections>
+                    <u:ObjectPageSubSection id="_IDGenObjectPageSubSection2" titleUppercase="false">
+                        <Table id="_IDGenTable" class="sapUiResponsiveMargin" mode="Delete" delete=".Delete" autoPopinMode="true" width="auto" items="{path:'/Employees',
+                        parameters: {
+                            expand: 'role,allocations' 
+                        }
+                        }">
+                            <headerToolbar>
+                                <OverflowToolbar id="_IDGenOverflowToolbar1">
+                                    <Title id="_IDGenTitle1" text="Employee List"></Title>
+                                    <ToolbarSpacer id="_IDGenToolbarSpacer2" />
+                                    <content>
+                                        <Button id="br" icon="sap-icon://synchronize" press=".synchronize" />
+                                        <Button id="_IDGenButton1" icon="sap-icon://sort" press=".onEmployeesortPress"/>
+                                        <SearchField id="_IDGenSearchFiel" placeholder="Search here" search=".onEmployeeSearch" width="30%"/>
+                                        <Button id="_IDGenButton6" icon="sap-icon://edit" press=".onEmployeeeditPress" visible="{EditJSON>/employeeeditOff}"/>
+                                        <Button id="_IDGenButton12" icon="sap-icon://save" type="Accept" press=".onEmployeesavePress" visible="{EditJSON>/employeeeditOn}"/>
+                                        <Button id="_IDGenButton11" icon="sap-icon://reset" type="Reject" press=".onEmployeeCancelPress" visible="{EditJSON>/employeeeditOn}"/>
+                                        <Button id="_IDGenButton2" icon="sap-icon://add" press=".onEmployeeaddPress" visible="{EditJSON>/employeeeditOn}"/>
+                                    </content>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column id="_IDGenColumn">
+                                    <Text id="_IDGenText9" text="EMPLOYEE_ID" />
+                                </Column>
+                                <Column id="_IDGenColumn10">
+                                    <Text id="_IDGenText18" text="EMPLOYEE_NAME"/>
+                                </Column>
+                                <Column id="_IDGenColumn11">
+                                    <Text id="_IDGenText19" text="EMPLOYEE_ROLE_ID"/>
+                                </Column>
+                                <Column id="_IDGenColumn13">
+                                    <Text id="_IDGenText23" text="E-MAIL"/>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem2" type="Navigation" press="onEmployeeItemPress" highlight="{= ${allocation/rHours}-${allocation/uHours}!==0?'Information':'None'}">
+                                    <cells>
+                                        <Input id="_IDGenText20" required="true" editable="false" value="{path: 'ID'}" />
+                                        <Input id="_IDGenText21" required="true" editable="{EditJSON>/employeeeditOn}" value="{ path: 'name'}"/>
+                                        <Input id="_IDGenText22" editable="{EditJSON>/employeeeditOn}" value="{role_rID}"/>
+                                        <Input id="_IDGenText25" required="true" editable="{EditJSON>/employeeeditOn}" value="{email}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </u:ObjectPageSubSection>
+                </u:subSections>
+            </u:ObjectPageSection>
+            <u:ObjectPageSection id="_IDGenObjectPageSection" title="Roles">
+                <u:subSections>
+                    <u:ObjectPageSubSection id="_IDGenObjectPageSubSection">
+                        <Table id="_IDGenTable1" class="sapUiResponsiveMargin" mode="Delete" delete=".Delete" width="auto" items="{path:'/Roles',
+                            parameters: {
+                            }
+                            }">
+                            <headerToolbar>
+                                <OverflowToolbar id="_IDGenOverflowToolbar4">
+                                    <Title id="_IDGenTitle2" text="Role List"></Title>
+                                    <ToolbarSpacer id="_IDGenToolbarSpacer3" />
+                                    <content>
+                                        <Button id="br1" icon="sap-icon://synchronize" press=".synchronize" />
+                                        <Button id="_IDGenButton7" icon="sap-icon://sort" press=".onRolesortPress"/>
+                                        <SearchField id="_IDGenSearchField1" placeholder="Search here" search=".onRoleSearch" width="30%"/>
+                                        <Button id="_IDGenButton9" icon="sap-icon://edit" press=".onRoleeditPress" visible="{EditJSON>/roleeditOff}"/>
+                                        <Button id="_IDGenButton13" icon="sap-icon://save" type="Accept" press=".onRolesavePress" visible="{EditJSON>/roleeditOn}"/>
+                                        <Button id="_IDGenButton14" icon="sap-icon://reset" type="Reject" press=".onRoleCancelPress" visible="{EditJSON>/roleeditOn}"/>
+                                        <Button id="_IDGenButton15" icon="sap-icon://add" press=".onRoleaddPress" visible="{EditJSON>/roleeditOn}"/>
+                                    </content>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column id="_IDGenColumn2">
+                                    <Text id="_IDGenText1" text="ROLE_ID" />
+                                </Column>
+                                <Column id="_IDGenColumn12">
+                                    <Text id="_IDGenText30" text="ROLE_NAME"/>
+                                </Column>
+                                <Column id="_IDGenColumn14">
+                                    <Text id="_IDGenText31" text="TOTAL_DAYS"/>
+                                </Column>
+                                <Column id="_IDGenColumn15">
+                                    <Text id="_IDGenText32" text="TOTAL_HOURS"/>
+                                </Column>
+
+
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem1">
+                                    <cells>
+                                        <Input id="_IDGenInput1" editable="false" value="{rID}"/>
+                                        <Input id="_IDGenInput2" editable="{EditJSON>/roleeditOn}" value="{rName}"/>
+                                        <Input id="_IDGenInput3" editable="{EditJSON>/roleeditOn}" value="{tDays}"/>
+                                        <Input id="_IDGenInput4" editable="{EditJSON>/roleeditOn}" value="{tHours}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+
+                        </Table>
+                    </u:ObjectPageSubSection>
+                </u:subSections>
+            </u:ObjectPageSection>
+            <u:ObjectPageSection id="_IDGenObjectPageSection1" title="Requests">
+                <u:subSections>
+                    <u:ObjectPageSubSection id="_IDGenObjectPageSubSection1">
+
+                        <Table id="_IDGenTable3" class="sapUiResponsiveMargin" width="auto" headerText="Remote Request List" items="{/Remote}">
+                            <headerToolbar >
+                                <OverflowToolbar id="_IDGenOverflowToolbar3">
+                                    <Title id="_IDGenTitle3" text="Request List" />
+                                    <ToolbarSpacer id="_IDGenToolbarSpacer4" />
+                                    <Button id="br2" icon="sap-icon://synchronize" press=".synchronize" />
+                                    <Button id="_IDGenButton10" icon="sap-icon://sort" press=".onRequestsortPress"/>
+                                </OverflowToolbar>
+                            </headerToolbar>
+
+
+                            <columns>
+                                <Column id="_IDGenColumn16">
+                                    <Text id="_IDGenText33" text="EMPLOYEE_ID" />
+                                </Column>
+                                <!-- <Column id="_IDGenColumn2">
+                    <Text id="_IDGenText1" text="REMOTE"/>
+                </Column> -->
+                                <Column id="_IDGenColumn17">
+                                    <Text id="_IDGenText34" text="DESTINATION"/>
+                                </Column>
+                                <Column id="_IDGenColumn18">
+                                    <Text id="_IDGenText35" text="FROMDATE"/>
+                                </Column>
+                                <Column id="_IDGenColumn19">
+                                    <Text id="_IDGenText36" text="TODATE"/>
+                                </Column>
+                                <Column id="_IDGenColumn20">
+                                    <Text id="_IDGenText37" text="HOURS"/>
+                                </Column>
+                                <Column id="_IDGenColumn21">
+                                    <Text id="_IDGenText38" text="DAYS"/>
+                                </Column>
+                                <Column id="_IDGenColumn22" popinDisplay="Block">
+                                    <Text id="_IDGenText39" text="STATUS"/>
+                                </Column>
+                                <Column id="_IDGenColumn23">
+                                    <Text id="_IDGenText40" text="REMARKS"/>
+                                </Column>
+
+                            </columns>
+                            <items>
+                                <ColumnListItem id="_IDGenColumnListItem3" type="Navigation" press=".onRequestItemPress" highlight="{
+                    path: 'status',
+                    formatter: '.formatter.statusColor'
+                    }">
+                                    <cells>
+                                        <Text id="_IDGenText41" text="{employee_ID}" />
+                                        <!-- <Text id="_IDGenText3" text="{= ${remote} === '1' ? 'True' : 'False' }"/> -->
+                                        <Text id="_IDGenText42" text="{= ${destination} === '1' ? 'InCountry' : 'OutCountry' }" />
+                                        <Text id="_IDGenText43" text="{fromDate}" />
+                                        <Text id="_IDGenText44" text="{toDate}" />
+                                        <Text id="_IDGenText45" text="{= ${hours}||'8'} hrs" />
+                                        <Text id="_IDGenText46" text="{days}" />
+                                        <ObjectStatus id="_IDGenObjectStatus2" text="{
+                                path: 'status',
+                                formatter: '.formatter.statusText'
+                            }" state="{
+                                path: 'status',
+                                formatter: '.formatter.statusColor'
+                            }" />
+                                        <Text id="_IDGenText47" text="{remarks}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </u:ObjectPageSubSection>
+                </u:subSections>
+            </u:ObjectPageSection>
+        </u:sections>
+    </u:ObjectPageLayout>
+</mvc:View>
