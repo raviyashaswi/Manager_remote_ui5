@@ -119,10 +119,13 @@ sap.ui.define([
     async _save() {
 
       var oModel = this.getView().getModel();
+      
       await oModel.submitBatch("deferredGroup")
-        .then((oResponse) => {
-          sap.m.MessageToast.show("Saved Successfully",oResponse);
-        });
+      .then((oResponse) => {
+        var aMessages = this.getView().getModel();
+        console.log(aMessages)
+        sap.m.MessageToast.show("Saved Successfully",oResponse);
+      });
         // .error((err)=>{
         //   sap.m.MessageToast.show(err);
         // })

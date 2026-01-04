@@ -1,5 +1,6 @@
 <mvc:View controllerName="project1.controller.Employee"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
     xmlns="sap.m"
     xmlns:u="sap.uxap">
     <u:ObjectPageLayout id="_IDGenPage">
@@ -47,7 +48,12 @@
                                     <cells>
                                         <Input id="_IDGenText20" required="true" editable="false" value="{path: 'ID'}" />
                                         <Input id="_IDGenText21" required="true" editable="{EditJSON>/employeeeditOn}" value="{ path: 'name'}"/>
-                                        <Input id="_IDGenText22" editable="{EditJSON>/employeeeditOn}" value="{role_rID}"/>
+                                        <!-- <Input id="_IDGenText22" editable="{EditJSON>/employeeeditOn}" value="{role_rID}"/> -->
+                                        <ComboBox id="_IDGenComboBox" selectedKey="{role_rID}" editable="{EditJSON>/employeeeditOn}" items="{
+                                                path: '/Roles'
+                                            }">
+                                            <core:Item id="_IDGenItem" key="{rID}" text="{rName}" />
+                                        </ComboBox>
                                         <Input id="_IDGenText25" required="true" editable="{EditJSON>/employeeeditOn}" value="{email}"/>
                                     </cells>
                                 </ColumnListItem>

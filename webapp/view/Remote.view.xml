@@ -36,7 +36,7 @@
         </u:headerTitle>
         <u:headerContent>
             <FlexBox id="_IDGenFlexBox2" wrap="Wrap" fitContainer="true" justifyContent="SpaceBetween">
-                <Avatar id="_IDGenAvatar1" class="sapUiSmallMarginEnd" src="./test-resources/sap/uxap/images/imageID_275314.png" displaySize="L" />
+                <Avatar id="_IDGenAvatar1" class="sapUiSmallMarginEnd" src="sap-icon://person-placeholder" displaySize="L" />
 
                 <!-- <layout:VerticalLayout id="_IDGenVerticalL" class="sapUiSmallMarginBeginEnd">
                     <Link id="_IDGenLink3" text="{EmployeeJSON>/email}"/>
@@ -45,7 +45,7 @@
                 <layout:VerticalLayout id="_IDGenVerticalLayout1" class="sapUiSmallMarginBeginEnd">
                     <Label id="_IDGenLabel" text="Remote Allocated Days"/>
                     <VBox id="_IDGenVBox">
-                        <ProgressIndicator id="_IDGenProgressIndicator" state="Information" percentValue="{
+                        <ProgressIndicator id="_IDGenProgressIndicator" state="Success" percentValue="{
                         parts: [
                                     {path: 'EmployeeJSON>/allocation/uDays'}, 
                                     {path: 'EmployeeJSON>/role/tDays'}
@@ -53,15 +53,39 @@
                         formatter: '.formatter.percentCal'}" displayValue="{= (${EmployeeJSON>/allocation/uDays} || 0) + '/' + ${EmployeeJSON>/role/tDays}+' Days'}"/>
                     </VBox>
                 </layout:VerticalLayout>
-                <layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiSmallMarginBeginEnd">
-                    <Label id="_IDGenLabel8" text="Remote Allocated Hours"/>
-                    <VBox id="_IDGenVBox1">
-                        <ProgressIndicator id="_IDGenProgressIndicator2" state="Information" percentValue="{
+                <layout:VerticalLayout id="_IDGenVerticalLayout3" class="sapUiSmallMarginBeginEnd">
+                    <Label id="_IDGenLabel9" text="Remote Requested Days"/>
+                    <VBox id="_IDGenVBox3">
+                        <ProgressIndicator id="_IDGenProgressIndicator1" state="Information" percentValue="{
+                        parts: [
+                                    {path: 'EmployeeJSON>/allocation/rDays'}, 
+                                    {path:'EmployeeJSON>/allocation/uDays'},
+                                    {path: 'EmployeeJSON>/role/tDays'}
+                                ],
+                        formatter: '.formatter.rPercentCal'}" displayValue="{= (${EmployeeJSON>/allocation/rDays}-${EmployeeJSON>/allocation/uDays} || 0) + '/' + ${EmployeeJSON>/role/tDays}+' Days'}"/>
+                    </VBox>
+                </layout:VerticalLayout>
+                <layout:VerticalLayout id="_IDGenVerticalLayout4" class="sapUiSmallMarginBeginEnd">
+                    <Label id="_IDGenLabel10" text="Remote Allocated Hours"/>
+                    <VBox id="_IDGenVBox4">
+                        <ProgressIndicator id="_IDGenProgressIndicator3" state="Success" percentValue="{
                         parts: [
                                     {path: 'EmployeeJSON>/allocation/uHours'}, 
                                     {path: 'EmployeeJSON>/role/tHours'}
                                 ],
                         formatter: '.formatter.percentCal'}" displayValue="{= (${EmployeeJSON>/allocation/uHours} || 0) + '/' + ${EmployeeJSON>/role/tHours}+' Hours'}"/>
+                    </VBox>
+                </layout:VerticalLayout>
+                <layout:VerticalLayout id="_IDGenVerticalLayout" class="sapUiSmallMarginBeginEnd">
+                    <Label id="_IDGenLabel8" text="Remote Requested Hours"/>
+                    <VBox id="_IDGenVBox1">
+                        <ProgressIndicator id="_IDGenProgressIndicator2" state="Information" percentValue="{
+                        parts: [
+                                    {path: 'EmployeeJSON>/allocation/rHours'},
+                                    {path: 'EmployeeJSON>/allocation/uHours'},  
+                                    {path: 'EmployeeJSON>/role/tHours'}
+                                ],
+                        formatter: '.formatter.rPercentCal'}" displayValue="{= (${EmployeeJSON>/allocation/rHours}-${EmployeeJSON>/allocation/uHours} || 0) + '/' + ${EmployeeJSON>/role/tHours}+' Hours'}"/>
                     </VBox>
                 </layout:VerticalLayout>
             </FlexBox>

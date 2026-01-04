@@ -6,7 +6,12 @@ sap.ui.define([
 	return {
 		percentCal(n,d){
 			var t= n||0
-			console.log(t,n,d);
+			// console.log(t,n,d);
+			return (t/d)*100;
+		},
+		rPercentCal(n,r,d){
+			var t= (n - r)||0;
+			console.log(t,n,r,d);
 			return (t/d)*100;
 		},
 		statusText(sStatus) {

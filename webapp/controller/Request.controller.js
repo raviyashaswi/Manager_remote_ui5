@@ -20,6 +20,7 @@ sap.ui.define([
         return oData;
       })
       this.getOwnerComponent().getModel("RemoteModel").setData(oDetail);
+      // console.log(oDetail)
     },
     formatter: formatter,
     Approve() {

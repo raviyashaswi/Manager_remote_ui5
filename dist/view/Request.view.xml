@@ -19,10 +19,10 @@
                             }"/>
         </statuses>
         <attributes>
-          <ObjectAttribute id="_IDGenObjectAttribute" title="Remote Working Days" text="{RemoteModel>/allocation/rDays}/{RemoteModel>/role/tDays}"/>
+          <ObjectAttribute id="_IDGenObjectAttribute" title="Remote Working Days" text="{RemoteModel>/allocation/uDays}/{RemoteModel>/role/tDays}"/>
         </attributes>
         <attributes>
-          <ObjectAttribute id="_IDGenObjectAttribute1" title="Remote Working Hours" text="{RemoteModel>/allocation/rHours}/{RemoteModel>/role/tHours}" />
+          <ObjectAttribute id="_IDGenObjectAttribute1" title="Remote Working Hours" text="{RemoteModel>/allocation/uHours}/{RemoteModel>/role/tHours}" />
         </attributes>
       </ObjectHeader>
 <l:SimpleForm id="RemoteForm" editable="false" layout="ResponsiveGridLayout">
@@ -36,8 +36,10 @@
         <Text id="_IDGenText26" text="{RemoteModel>/remote/0/days}" />
         <Label id="_IDGenLabel5" text="Hours"/>
         <Text id="_IDGenText27" text="{RemoteModel>/remote/0/hours}" />
+        <Label id="_IDGenLabel1" text="Attachments"/>
+        <Link id="_IDGenLink" text="{RemoteModel>/remote/0/remoteDoc_name}" href="{RemoteModel>/remote/0/remoteDoc_link}" target="_blank"/>
         <Label id="_IDGenLabel6" text="Remarks"/>
-        <Text id="_IDGenText28" text="{RemoteModel>/remote/0/remarks}" />
+        <Text id="_IDGenText28" text="{= ${RemoteModel>/remote/0/remarks}||'null'}" />
         <Label id="_IDGenLabel7" text="Status"/>
         <Text id="_IDGenText29" text="{
                                 path: 'RemoteModel>/remote/0/status',
